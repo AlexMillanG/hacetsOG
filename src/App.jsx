@@ -50,6 +50,21 @@ function AdminRoute({ children }) {
 }
 
 function App() {
+
+const location = useLocation()
+  
+  useEffect(() => {
+    // Manejo de redirección para GitHub Pages
+    if (sessionStorage.redirect) {
+      const redirect = sessionStorage.redirect
+      delete sessionStorage.redirect
+      if (redirect !== location.pathname) {
+        window.history.replaceState(null, '', redirect)
+      }
+    }
+  }, [location])
+
+
   return (
     <AuthProvider>
       <Navbar />
